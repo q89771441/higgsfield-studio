@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HIGGSFIELD // 雲端私有化 DoP 電影攝影棚</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Studio Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-title">HIGGSFIELD <span class="accent">// CLOUD DoP STUDIO</span></div>
+        <div class="brand-sub">雲端全功能版 · 內建瀏覽器即時電影光學渲染 &amp; Colab A100 / 雙 5090 自動加密總機</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btnClusterModal" class="cluster-pill waiting" title="點擊查看零設定算力連線狀態與下載 Colab 一鍵筆記本">
+        <span id="clusterDot" class="status-dot"></span>
+        <span id="clusterText">⚡ 雲端光學預演已就緒 · 點此連接 Colab A100 / 5090</span>
+      </button>
+      <button id="btnColabDownloadTop" class="btn-ghost" title="自動將你的瀏覽器專屬加密金鑰寫入並下載 Colab A100 筆記本">
+        📥 下載專屬 Colab 算力筆記本
+      </button>
+      <button id="btnSettingsModal" class="btn-ghost">
+        ⚙️ AI 導演設定
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Cinema Workspace -->
+  <main class="workspace">
+    <!-- Left Column: Storyboard & Keyframes -->
+    <section class="panel panel-left">
+      <div class="panel-header">
+        <span class="step-badge">STEP 1</span>
+        <h2>分鏡腳本 &amp; 電影級首尾幀</h2>
+      </div>
+
+      <div class="card-box">
+        <label class="field-label">🎬 劇情與角色動作描述（中文或英文皆可）</label>
+        <textarea id="actionPrompt" rows="3" placeholder="例如：末日廢墟暴風雨中，身穿戰術風衣的女主角猛然回頭眼神發狠，身後高樓發生氣浪爆破..."></textarea>
+        <div class="row-actions">
+          <button id="btnAiStoryboard" class="btn-secondary full-w">
+            ✨ AI 攝影指導自動拆解分鏡 &amp; 推薦運鏡
+          </button>
+        </div>
+        <div id="directorNotes" class="director-notes hidden"></div>
+      </div>
+
+      <!-- Start Keyframe -->
+      <div class="card-box">
+        <div class="flex-between">
+          <label class="field-label">🖼️ 首幀畫面 (決定 70% 大片感)</label>
+          <div class="mini-actions">
+            <button id="btnCycleDemo" class="btn-mini">切換測試場景</button>
+            <button id="btnAiGenStart" class="btn-mini accent-btn">🎨 AI 生首幀</button>
+          </div>
+        </div>
+        <div id="dropStart" class="dropzone">
+          <input type="file" id="fileStart" accept="image/*" hidden />
+          <img id="previewStart" src="" alt="首幀預覽" class="keyframe-preview hidden" />
+          <div id="placeholderStart" class="drop-placeholder">
+            <div class="drop-icon">📷</div>
+            <div>拖曳你的圖片至此，或點擊上傳</div>
+            <div class="drop-hint">已預設載入電影測試首幀，可直接按右側開拍體驗！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional End Keyframe (FLF2V) -->
+      <div class="card-box">
+        <div class="flex-between">
+          <label class="field-label">🏁 尾幀畫面 (選填 · 首尾幀神級轉場 FLF2V)</label>
+          <div class="mini-actions">
+            <button id="btnClearEnd" class="btn-mini hidden">清除</button>
+            <button id="btnDemoEnd" class="btn-mini">載入轉場尾幀</button>
+          </div>
+        </div>
+        <div id="dropEnd" class="dropzone compact">
+          <input type="file" id="fileEnd" accept="image/*" hidden />
+          <img id="previewEnd" src="" alt="尾幀預覽" class="keyframe-preview hidden" />
+          <div id="placeholderEnd" class="drop-placeholder">
+            <div>＋ 點擊上傳尾幀（測試首尾幀運鏡過渡）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Column: DoP Camera, Lens & VFX Controls -->
+    <section class="panel panel-center">
+      <div class="panel-header">
+        <span class="step-badge">STEP 2</span>
+        <h2>DoP 攝影指導運鏡 · 光學鏡頭 · VFX 軍火庫</h2>
+      </div>
+
+      <div class="section-block">
+        <div class="flex-between">
+          <label class="field-label">🎥 1. 選擇物理運鏡藍圖 (點擊卡片後按下方預演即可直接看運鏡效果！)</label>
+          <div class="filter-tabs" id="cameraTabs">
+            <button class="tab active" data-cat="all">全部</button>
+            <button class="tab" data-cat="epic">史詩大片</button>
+            <button class="tab" data-cat="classic">電影敘事</button>
+            <button class="tab" data-cat="handheld">手持/主觀</button>
+          </div>
+        </div>
+        <div id="cameraGrid" class="preset-grid camera-grid"></div>
+      </div>
+
+      <div class="section-block">
+        <label class="field-label">🔭 2. 光學鏡頭與底片色彩科學 (Optical Lens &amp; 35mm Film Stock LUT)</label>
+        <div id="lensGrid" class="preset-grid lens-grid"></div>
+      </div>
+
+      <div class="section-block">
+        <label class="field-label">🔥 3. 物理特效模組 (VFX LoRA 疊加)</label>
+        <div id="vfxGrid" class="preset-grid vfx-grid"></div>
+      </div>
+
+      <div class="card-box specs-bar">
+        <div class="specs-grid">
+          <div>
+            <label class="field-label">畫質規格</label>
+            <select id="selectResolution" class="select-input">
+              <option value="1280x720" selected>1280×720 (HD 電影寬銀幕)</option>
+              <option value="832x480">832×480 (極速抽卡構圖)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">鏡頭長度 (24fps)</label>
+            <select id="selectFrames" class="select-input">
+              <option value="73" selected>73 幀 (~3.0 秒標準電影鏡)</option>
+              <option value="97">97 幀 (~4.0 秒長鏡頭)</option>
+              <option value="49">49 幀 (~2.0 秒快節奏剪輯)</option>
+            </select>
+          </div>
+          <div class="checkbox-col">
+            <label class="toggle-label">
+              <input type="checkbox" id="chkDualTake" />
+              <span>🎞️ Take A/B 雙軌抽卡</span>
+            </label>
+          </div>
+        </div>
+
+        <details class="prompt-inspector">
+          <summary>🔍 檢視 / 微調底層「職責分離」Video Motion Prompt</summary>
+          <textarea id="compiledMotionPrompt" rows="2"></textarea>
+          <div class="inspector-sub">首幀光學建議 Prompt：<span id="compiledKeyframePrompt"></span></div>
+        </details>
+
+        <div class="shoot-buttons">
+          <button id="btnShootPreviz" class="btn-previz">
+            ⚡ 3秒即時光學預演 (免連GPU直接拍!)
+            <span class="btn-sub">瀏覽器即時渲染運鏡曲線 + 180°動態模糊 + 底片顆粒</span>
+          </button>
+          <button id="btnShootAi" class="btn-action">
+            🎬 ACTION! 實拍 AI 渲染
+            <span class="btn-sub" id="btnShootAiSub">派發至已連線的 Colab A100 / 地端雙 5090 (Wan 14B)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Director Monitor & Takes Gallery -->
+    <section class="panel panel-right">
+      <div class="panel-header">
+        <span class="step-badge">STEP 3</span>
+        <h2>ARRI 導演監視器 &amp; 挑片室</h2>
+      </div>
+
+      <div class="monitor-frame">
+        <div class="monitor-hud-top">
+          <span id="hudRec">REC ● 24.00 FPS</span>
+          <span id="monitorMeta">COOKE ANAMORPHIC 2.39:1 // T2.0</span>
+        </div>
+        <div class="video-container">
+          <canvas id="liveRenderCanvas" width="1280" height="720" class="hidden" style="width:100%;height:100%;object-fit:contain;"></canvas>
+          <video id="mainMonitorVideo" controls autoplay loop muted playsinline class="hidden"></video>
+          <div id="monitorEmpty" class="monitor-empty">
+            <div class="clapper">🎬</div>
+            <div><strong>現在就可以直接點點看！</strong></div>
+            <div>選一個運鏡（如「極速急推」或「身掛主觀鏡」），點擊左下角 <strong>「⚡ 3秒即時光學預演」</strong> 立即看實拍運鏡與 35mm 底片調色效果！</div>
+          </div>
+        </div>
+        <div class="monitor-actions">
+          <span id="currentTakeTitle" class="take-title">準備開拍</span>
+          <a id="btnDownloadMp4" href="#" download="higgsfield_take.webm" class="btn-mini accent-btn hidden">⬇ 下載成片</a>
+        </div>
+      </div>
+
+      <div class="queue-header">
+        <h3>渲染佇列與本次成片庫</h3>
+        <span id="queueCount" class="badge-count">0</span>
+      </div>
+      <div id="jobsList" class="jobs-list"></div>
+    </section>
+  </main>
+
+  <!-- Cluster Modal -->
+  <div id="clusterModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🟢 雲端網址直連 Colab A100 / 地端雙 5090（零網路設定）</h3>
+        <button class="modal-close" data-close="clusterModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="g-num">1</div>
+            <div>
+              <strong>從這個雲端網址一鍵產生你的專屬 Colab A100 算力筆記本</strong>
+              <p>點擊下方按鈕會自動把你瀏覽器專屬的 AES-256 加密配對金鑰寫進 <code>.ipynb</code> 筆記本（金鑰只存在你的瀏覽器裡，絕不公開外洩）。上傳到 Google Colab 選 <strong>A100 GPU</strong> 按 <strong>「全部執行」</strong>，這個雲端網頁就會<strong>自動亮綠燈連上你的 Colab 顯卡</strong>！</p>
+              <div class="row-actions">
+                <button id="btnModalDownloadColab" class="btn-action small-btn">📥 1. 下載已綁定金鑰的 Colab 筆記本 (.ipynb)</button>
+                <a href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener" class="btn-secondary small-btn">↗ 2. 打開 Google Colab</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="g-num">2</div>
+            <div>
+              <strong>自動偵測算力節點清單</strong>
+              <p>不管你用這台筆電、手機還是平板打開本網址，都能遠端指揮 Colab A100 或家裡的雙 5090 算片！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="nodes-section">
+          <div class="flex-between">
+            <h4>目前已連線的算力節點</h4>
+            <button id="btnRefreshCluster" class="btn-mini">🔄 立即掃描雲端報到頻道</button>
+          </div>
+          <div id="nodesList" class="nodes-list"></div>
+        </div>
+
+        <div class="manual-pair-box">
+          <label class="field-label">備用手動直連：貼上 Colab / 5090 的 <code>https://xxxx.trycloudflare.com</code> 網址</label>
+          <div class="pair-row">
+            <input type="text" id="inputManualPair" placeholder="https://xxxx.trycloudflare.com" />
+            <button id="btnManualPair" class="btn-secondary">手動連線</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card narrow">
+      <div class="modal-header">
+        <h3>⚙️ AI 攝影指導設定 (Gemini API)</h3>
+        <button class="modal-close" data-close="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-p">API Key 僅保存在你自己瀏覽器的 <code>localStorage</code> 中，不會上傳至任何第三方伺服器。填入後可在雲端直接呼叫 Gemini 拆解中文劇本分鏡與 Imagen 生首幀！</p>
+        <label class="field-label">Gemini API Key</label>
+        <input type="password" id="inputGeminiKey" class="text-input" placeholder="AIzaSy..." />
+        <label class="field-label" style="margin-top:12px;">導演推理模型</label>
+        <select id="selectGeminiModel" class="select-input">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (極速分鏡推薦)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (深度電影攝影拆解)</option>
+        </select>
+        <div class="row-actions" style="margin-top:16px;">
+          <button id="btnSaveSettings" class="btn-action full-w">💾 儲存於瀏覽器本機</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./cloud_app.js"></script>
+</body>
+</html>

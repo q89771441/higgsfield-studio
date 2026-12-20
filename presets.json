@@ -1,0 +1,361 @@
+{
+  "camera_presets": [
+    {
+      "id": "crash_zoom_in",
+      "name": "Crash Zoom In",
+      "zh_name": "極速急推",
+      "category": "epic",
+      "badge": "招牌大片",
+      "description": "昆汀 / 蓋瑞奇式暴力急推：從中景指數加速衝向臉部特寫，自帶真實方向性動態模糊與急煞微震。",
+      "speed_curve": "ease_in_out_expo",
+      "motion_prompt": "fast aggressive crash zoom in toward the subject's face, rapid focal length punch-in with natural radial optical motion blur, 180-degree shutter speed streak, sudden dramatic stop with subtle handheld micro-shake, maintaining strict 3D facial geometry",
+      "lora_name": "wan_camera_crash_zoom.safetensors",
+      "lora_strength": 0.85,
+      "previz": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.78,
+        "pan_x": 0.0,
+        "pan_y": -0.04,
+        "roll_deg": 1.2,
+        "shake": 0.012,
+        "motion_blur": 0.85,
+        "curve": "crash"
+      }
+    },
+    {
+      "id": "dolly_zoom_vertigo",
+      "name": "Dolly Zoom (Vertigo)",
+      "zh_name": "希區考克眩暈變焦",
+      "category": "epic",
+      "badge": "空間壓迫",
+      "description": "推軌後退同時長焦拉近，主角比例鎖定不變，背景空間劇烈壓縮變形，營造極致心理張力。",
+      "speed_curve": "smooth_sine",
+      "motion_prompt": "cinematic dolly zoom vertigo effect, camera physically tracks backward while lens zooms forward simultaneously, subject stays constant size in center frame while background perspective warps and compresses dramatically, shallow depth of field shift",
+      "lora_name": "wan_camera_dolly_zoom.safetensors",
+      "lora_strength": 0.85,
+      "previz": {
+        "zoom_start": 1.05,
+        "zoom_end": 1.38,
+        "pan_x": 0.0,
+        "pan_y": 0.0,
+        "roll_deg": 0.0,
+        "shake": 0.004,
+        "motion_blur": 0.45,
+        "curve": "vertigo"
+      }
+    },
+    {
+      "id": "fpv_drone_dive",
+      "name": "FPV Drone Dive",
+      "zh_name": "穿越機高速俯衝",
+      "category": "epic",
+      "badge": "空間穿梭",
+      "description": "超廣角 FPV 穿越機高速貼地推進並帶微傾角（Dutch Roll），極強的三維空間視差與速度感。",
+      "speed_curve": "accelerate",
+      "motion_prompt": "high-speed cinema FPV drone shot flying rapidly forward through 3D space toward the subject, dynamic banking roll angle, strong foreground parallax and wide-angle optical speed blur along frame edges",
+      "lora_name": "wan_camera_fpv_dive.safetensors",
+      "lora_strength": 0.9,
+      "previz": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.65,
+        "pan_x": 0.06,
+        "pan_y": 0.05,
+        "roll_deg": -5.5,
+        "shake": 0.008,
+        "motion_blur": 0.75,
+        "curve": "ease_in"
+      }
+    },
+    {
+      "id": "bullet_time_orbit",
+      "name": "Bullet Time Orbit",
+      "zh_name": "子彈時間環繞",
+      "category": "epic",
+      "badge": "駭客任務",
+      "description": "超高速快門凝結瞬間動作，攝影機繞主角進行立體圓弧環繞，背景呈現強烈3D旋轉視差。",
+      "speed_curve": "smooth_orbit",
+      "motion_prompt": "matrix bullet-time ultra slow-motion arc shot, camera smoothly orbits 90 degrees around the frozen/slow-moving subject in 3D space, strong background parallax rotation, suspended airborne particles, crisp optical focus locked on subject",
+      "lora_name": "wan_camera_orbit_360.safetensors",
+      "lora_strength": 0.85,
+      "previz": {
+        "zoom_start": 1.12,
+        "zoom_end": 1.18,
+        "pan_x": 0.14,
+        "pan_y": 0.0,
+        "roll_deg": 1.8,
+        "shake": 0.002,
+        "motion_blur": 0.25,
+        "curve": "orbit"
+      }
+    },
+    {
+      "id": "snorricam_rig",
+      "name": "Snorricam Body-Rig",
+      "zh_name": "身掛主觀壓迫鏡",
+      "category": "handheld",
+      "badge": "窒息臨場",
+      "description": "攝影機鎖死在主角胸前，主角臉部死死釘在畫面中心，背景世界隨奔跑喘息劇烈晃動旋轉。",
+      "speed_curve": "chaotic_locked",
+      "motion_prompt": "snorricam chest-mounted body rig shot locked tightly onto the character, character's head and torso remain fixed in center frame while the entire background violently sways, tilts, and moves past with visceral kinetic motion blur",
+      "lora_name": "wan_camera_snorricam.safetensors",
+      "lora_strength": 0.9,
+      "previz": {
+        "zoom_start": 1.15,
+        "zoom_end": 1.2,
+        "pan_x": 0.0,
+        "pan_y": 0.0,
+        "roll_deg": 4.2,
+        "shake": 0.032,
+        "motion_blur": 0.65,
+        "curve": "snorricam"
+      }
+    },
+    {
+      "id": "slow_dolly_push",
+      "name": "ARRI Slow Dolly In",
+      "zh_name": "重軌情緒慢推",
+      "category": "classic",
+      "badge": "電影敘事",
+      "description": "好萊塢重型軌道車沉穩推進，搭配細膩景深呼吸追焦（Focus Pull），最適合特寫眼神與戲劇獨白。",
+      "speed_curve": "linear_smooth",
+      "motion_prompt": "ultra-smooth heavy cinema dolly slowly pushing forward toward the subject, subtle rack focus pull shifting shallow depth of field onto the eyes, natural three-dimensional parallax separation between foreground and background",
+      "lora_name": "wan_camera_slow_dolly.safetensors",
+      "lora_strength": 0.7,
+      "previz": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.22,
+        "pan_x": 0.0,
+        "pan_y": -0.02,
+        "roll_deg": 0.0,
+        "shake": 0.002,
+        "motion_blur": 0.15,
+        "curve": "smooth"
+      }
+    },
+    {
+      "id": "whip_pan_reveal",
+      "name": "Whip Pan Impact",
+      "zh_name": "極速甩鏡定格",
+      "category": "epic",
+      "badge": "節奏爆發",
+      "description": "橫向高速甩鏡帶強烈水平動態拖影，急煞定格於主角爆發動作瞬間。",
+      "speed_curve": "whip_decel",
+      "motion_prompt": "fast horizontal whip pan snapping rapidly onto the subject with heavy directional horizontal motion blur streak, settling into a sharp kinetic handheld frame with natural inertia bounce",
+      "lora_name": "wan_camera_whip_pan.safetensors",
+      "lora_strength": 0.8,
+      "previz": {
+        "zoom_start": 1.18,
+        "zoom_end": 1.14,
+        "pan_x": -0.18,
+        "pan_y": 0.0,
+        "roll_deg": -1.5,
+        "shake": 0.014,
+        "motion_blur": 0.9,
+        "curve": "whip"
+      }
+    },
+    {
+      "id": "handheld_docu",
+      "name": "35mm Raw Handheld",
+      "zh_name": "紀實肩扛呼吸感",
+      "category": "handheld",
+      "badge": "去AI塑膠感",
+      "description": "模擬真人攝影師肩扛 35mm 底片機的有機呼吸微晃動與微追焦，一秒洗掉 AI 死板腳架感。",
+      "speed_curve": "organic_noise",
+      "motion_prompt": "authentic 35mm shoulder-mounted handheld cinema camera movement, subtle organic breathing micro-sway, natural operator focus micro-adjustments, realistic documentary realism",
+      "lora_name": "wan_camera_handheld.safetensors",
+      "lora_strength": 0.75,
+      "previz": {
+        "zoom_start": 1.06,
+        "zoom_end": 1.1,
+        "pan_x": 0.02,
+        "pan_y": -0.01,
+        "roll_deg": 1.1,
+        "shake": 0.016,
+        "motion_blur": 0.25,
+        "curve": "handheld"
+      }
+    },
+    {
+      "id": "crane_god_rise",
+      "name": "Epic Crane Pullback",
+      "zh_name": "史詩搖臂拉升",
+      "category": "classic",
+      "badge": "首尾幀神技",
+      "description": "從主角近景平穩向後拉遠並向上升空俯瞰宏大場景（強烈建議搭配「尾幀」呈現史詩結局鏡）。",
+      "speed_curve": "ease_out",
+      "motion_prompt": "majestic cinema Technocrane shot pulling backward and rising smoothly upward into a high wide establishing view, revealing the vast surrounding environment with grand spatial scale",
+      "lora_name": "wan_camera_crane_up.safetensors",
+      "lora_strength": 0.8,
+      "previz": {
+        "zoom_start": 1.42,
+        "zoom_end": 1.0,
+        "pan_x": 0.0,
+        "pan_y": -0.08,
+        "roll_deg": 0.0,
+        "shake": 0.003,
+        "motion_blur": 0.3,
+        "curve": "smooth"
+      }
+    },
+    {
+      "id": "motion_clone_3d",
+      "name": "3D Motion Clone",
+      "zh_name": "偷運鏡（複製參考片）",
+      "category": "clone",
+      "badge": "黑科技",
+      "description": "上傳任意好萊塢電影或抖音神級運鏡短片，自動透過光流與 3D 軌跡萃取攝影機運動並套用到你的首幀！",
+      "speed_curve": "extracted_optical_flow",
+      "motion_prompt": "precise 3D camera trajectory following reference cinematography motion curve, consistent spatial parallax and natural optical motion blur",
+      "lora_name": "",
+      "lora_strength": 0.0,
+      "previz": {
+        "zoom_start": 1.0,
+        "zoom_end": 1.25,
+        "pan_x": 0.05,
+        "pan_y": -0.03,
+        "roll_deg": 1.0,
+        "shake": 0.008,
+        "motion_blur": 0.4,
+        "curve": "smooth"
+      }
+    }
+  ],
+  "lens_presets": [
+    {
+      "id": "anamorphic_cooke",
+      "name": "Cooke Anamorphic 2.39:1",
+      "zh_name": "變形寬銀幕電影鏡",
+      "aperture": "T2.0",
+      "focal_length": "40mm Anamorphic",
+      "keyframe_prompt": "shot on ARRI Alexa 65 with Cooke Anamorphic/i Full Frame Plus 40mm lens at T2.0, oval anamorphic bokeh, subtle horizontal ice-blue optical lens flare, 2.39:1 widescreen cinematic framing, subtle edge chromatic aberration, rich filmic dynamic range",
+      "mastering": {
+        "lut_style": "kodak_2383_teal_orange",
+        "grain_strength": 6.5,
+        "vignette": 0.24,
+        "letterbox_239": true,
+        "anamorphic_flare": 0.25,
+        "contrast": 1.08,
+        "saturation": 1.04
+      }
+    },
+    {
+      "id": "vintage_35mm_kodak",
+      "name": "Kodak Vision3 500T 35mm",
+      "zh_name": "柯達 35mm 復古膠片",
+      "aperture": "f/1.8",
+      "focal_length": "35mm Panavision Primo",
+      "keyframe_prompt": "shot on 35mm motion picture film Kodak Vision3 500T 5219, Panavision Primo 35mm lens f/1.8, warm halation around highlights, organic silver halide film grain, deep shadow roll-off, authentic 1990s Hollywood cinema color science",
+      "mastering": {
+        "lut_style": "vintage_kodak_500t",
+        "grain_strength": 10.5,
+        "vignette": 0.28,
+        "letterbox_239": false,
+        "anamorphic_flare": 0.1,
+        "contrast": 1.06,
+        "saturation": 0.96
+      }
+    },
+    {
+      "id": "bleach_bypass_gritty",
+      "name": "Bleach Bypass Apocalyptic",
+      "zh_name": "末日銀留冷峻調",
+      "aperture": "T1.5",
+      "focal_length": "28mm Zeiss Supreme",
+      "keyframe_prompt": "bleach bypass silver-retention 35mm cinema look, shot on Zeiss Supreme Prime 28mm T1.5, desaturated gritty metallic contrast, harsh dramatic side-lighting (chiaroscuro), raw skin pore texture, airborne dust particles, post-apocalyptic blockbuster cinematography",
+      "mastering": {
+        "lut_style": "bleach_bypass",
+        "grain_strength": 12.0,
+        "vignette": 0.32,
+        "letterbox_239": true,
+        "anamorphic_flare": 0.0,
+        "contrast": 1.2,
+        "saturation": 0.68
+      }
+    },
+    {
+      "id": "arri_master_prime",
+      "name": "ARRI Master Prime Clean",
+      "zh_name": "現代 IMAX 刀銳奶化",
+      "aperture": "T1.3",
+      "focal_length": "50mm ARRI Master Prime",
+      "keyframe_prompt": "shot on IMAX digital ARRI Alexa LF with 50mm ARRI/Zeiss Master Prime at T1.3 wide open, razor-sharp subject micro-texture with ultra-creamy shallow depth-of-field background separation, natural skin tones, commercial luxury cinema lighting",
+      "mastering": {
+        "lut_style": "clean_rec709_cinema",
+        "grain_strength": 3.5,
+        "vignette": 0.14,
+        "letterbox_239": false,
+        "anamorphic_flare": 0.0,
+        "contrast": 1.05,
+        "saturation": 1.02
+      }
+    },
+    {
+      "id": "neon_noir_cyber",
+      "name": "Contre-Jour Neon Noir",
+      "zh_name": "逆光霓虹暗夜調",
+      "aperture": "f/1.4",
+      "focal_length": "32mm Leica Thalia",
+      "keyframe_prompt": "contre-jour dramatic rim backlighting in dark atmospheric night scene, practical neon cyan and amber lights reflecting on wet surfaces and character's cheek, Leica Thalia 32mm f/1.4 shallow focus, moody Blade Runner 2049 cinematography",
+      "mastering": {
+        "lut_style": "neon_noir",
+        "grain_strength": 7.5,
+        "vignette": 0.26,
+        "letterbox_239": true,
+        "anamorphic_flare": 0.35,
+        "contrast": 1.12,
+        "saturation": 1.1
+      }
+    }
+  ],
+  "vfx_presets": [
+    {
+      "id": "none",
+      "name": "Pure Cinematography",
+      "zh_name": "無特效（純實拍質感）",
+      "prompt_addition": "",
+      "lora_name": "",
+      "lora_strength": 0.0
+    },
+    {
+      "id": "fire_ignite",
+      "name": "Ignite & Dynamic Embers",
+      "zh_name": "烈焰纏身與火光反射",
+      "prompt_addition": "realistic turbulent flames and glowing embers erupting with physically accurate flickering warm orange firelight reflecting dynamically across the character's face and surrounding environment, heat haze distortion",
+      "lora_name": "wan_vfx_fire_ignite.safetensors",
+      "lora_strength": 0.8
+    },
+    {
+      "id": "debris_explosion",
+      "name": "Shockwave Explosion",
+      "zh_name": "慢動作氣浪爆破",
+      "prompt_addition": "practical pyrotechnic shockwave explosion erupting in the background in dramatic slow motion, flying concrete debris, volumetric smoke plumes, fiery backlight rim illumination, subtle acoustic camera shake",
+      "lora_name": "wan_vfx_explosion.safetensors",
+      "lora_strength": 0.85
+    },
+    {
+      "id": "heavy_rain_storm",
+      "name": "Cinematic Downpour",
+      "zh_name": "暴雨逆光飛濺",
+      "prompt_addition": "heavy torrential rain pouring through strong backlight, individual water droplets and splashes glistening on shoulders and hair, wind-blown mist, wet specular reflections",
+      "lora_name": "wan_vfx_rain_storm.safetensors",
+      "lora_strength": 0.75
+    },
+    {
+      "id": "particle_disintegrate",
+      "name": "Ash Disintegration",
+      "zh_name": "發光灰燼粒子解體",
+      "prompt_addition": "cinematic VFX particle disintegration, edges of form fracturing and dissolving into thousands of glowing embers and swirling dark ash particles carried away by wind in 3D space",
+      "lora_name": "wan_vfx_disintegrate.safetensors",
+      "lora_strength": 0.85
+    },
+    {
+      "id": "liquid_chrome",
+      "name": "Liquid Chrome Morph",
+      "zh_name": "液態鉻金屬流動",
+      "prompt_addition": "specular liquid mercury chrome metal rippling and flowing smoothly across surfaces, ray-traced environment reflections warping across fluid metallic tendrils",
+      "lora_name": "wan_vfx_liquid_chrome.safetensors",
+      "lora_strength": 0.85
+    }
+  ]
+}
