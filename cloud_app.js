@@ -878,6 +878,12 @@ async function dispatchToRemoteGpu(job, node) {
 
 // --- 6. UI Rendering & Interactions ---
 function renderAllGrids() {
+  // If the selected camera is hidden by the active category filter (e.g. after AI recommend / end-frame auto-switch), reset to "全部"
+  const selCam = state.presets.camera_presets.find((c) => c.id === state.selectedCamera);
+  if (selCam && state.cameraCategory !== "all" && selCam.category !== state.cameraCategory) {
+    state.cameraCategory = "all";
+    document.querySelectorAll("#cameraTabs .tab").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+  }
   const camGrid = document.getElementById("cameraGrid");
   camGrid.innerHTML = "";
   for (const c of state.presets.camera_presets) {
