@@ -1066,7 +1066,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const res = await fetch("./presets.json");
   state.presets = await res.json();
 
-  await setStartDataUrl(generateProceduralKeyframeDataUrl(0, false));
+  try {
+    await setStartDataUrl("./hero_keyframe.jpg");
+  } catch (_) {
+    await setStartDataUrl(generateProceduralKeyframeDataUrl(0, false));
+  }
   renderAllGrids();
   compileBlueprint();
   updateClusterUI();
